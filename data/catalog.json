@@ -1,0 +1,411 @@
+{
+  "catalog_version": "1.0",
+  "general_settings": {
+    "default_waste_pct": 10.0,
+    "branch_voltage_drop_limit_pct": 3.0,
+    "total_voltage_drop_limit_pct": 5.0,
+    "feeder_voltage_drop_pct": 1.2,
+    "ambient_temp_c": 30.0,
+    "conductor_material": "Cu",
+    "default_panel_voltage_v": 208.0,
+    "default_panel_phases": 3,
+    "max_outlets_per_lighting_circuit": 12,
+    "max_outlets_per_receptacle_circuit": 8
+  },
+  "outlet_types": [
+    {
+      "id": "luminaria_led",
+      "name": "Luminaria LED",
+      "category": "Iluminación",
+      "detection_rules": {
+        "block_names": [
+          "LUM_*",
+          "LUMINARIA*",
+          "LIGHT_*",
+          "PANEL_LED*"
+        ],
+        "layers": [
+          "E-ILUM*",
+          "E-ALUMBRADO*",
+          "ILUMINACION*"
+        ],
+        "text_patterns": [
+          "LUM",
+          "L-*"
+        ],
+        "match_mode": "any"
+      },
+      "electrical": {
+        "power_value": 40.0,
+        "power_unit": "W",
+        "power_factor": 0.95,
+        "voltage_v": 120.0,
+        "phases": 1,
+        "demand_factor": 1.0,
+        "continuous_load": true,
+        "vertical_drop_m": 0.6,
+        "circuit_group": "Iluminación",
+        "wire_gauge_awg": "14",
+        "conductors_per_circuit": {
+          "phase": 1,
+          "neutral": 1,
+          "ground": 1
+        }
+      },
+      "accessories": [
+        {
+          "name": "Cajetín octogonal metálico 4\"",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        },
+        {
+          "name": "Chicote flexible / cable encauchetado",
+          "unit": "m",
+          "qty_per_outlet": 1.5
+        },
+        {
+          "name": "Conectores / borneras rápidas",
+          "unit": "und",
+          "qty_per_outlet": 3.0
+        }
+      ]
+    },
+    {
+      "id": "tomacorriente_normal",
+      "name": "Tomacorriente Normal Doble",
+      "category": "Tomacorrientes",
+      "detection_rules": {
+        "block_names": [
+          "TOMA_NORM*",
+          "TOMA_DOB*",
+          "OUTLET_NORM*",
+          "RECEPTACLE*"
+        ],
+        "layers": [
+          "E-TOMA-NORM*",
+          "E-TOMAS*",
+          "TOMACORRIENTES*"
+        ],
+        "text_patterns": [
+          "TN",
+          "T-*"
+        ],
+        "match_mode": "any"
+      },
+      "electrical": {
+        "power_value": 180.0,
+        "power_unit": "VA",
+        "power_factor": 0.9,
+        "voltage_v": 120.0,
+        "phases": 1,
+        "demand_factor": 0.7,
+        "continuous_load": false,
+        "vertical_drop_m": 1.8,
+        "circuit_group": "Tomas Normales",
+        "wire_gauge_awg": "12",
+        "conductors_per_circuit": {
+          "phase": 1,
+          "neutral": 1,
+          "ground": 1
+        }
+      },
+      "accessories": [
+        {
+          "name": "Caja rectangular metálica 4x2\"",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        },
+        {
+          "name": "Placa tomacorriente doble polarizada",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        },
+        {
+          "name": "Conector EMT / PVC 3/4\"",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        }
+      ]
+    },
+    {
+      "id": "tomacorriente_ups",
+      "name": "Tomacorriente Regulado / UPS",
+      "category": "Regulado",
+      "detection_rules": {
+        "block_names": [
+          "TOMA_UPS*",
+          "TOMA_REG*",
+          "UPS_OUTLET*"
+        ],
+        "layers": [
+          "E-TOMA-UPS*",
+          "E-REGULADO*",
+          "UPS*"
+        ],
+        "text_patterns": [
+          "UPS",
+          "TR-*"
+        ],
+        "match_mode": "any"
+      },
+      "electrical": {
+        "power_value": 300.0,
+        "power_unit": "VA",
+        "power_factor": 0.95,
+        "voltage_v": 120.0,
+        "phases": 1,
+        "demand_factor": 0.85,
+        "continuous_load": true,
+        "vertical_drop_m": 1.8,
+        "circuit_group": "Tomas Reguladas UPS",
+        "wire_gauge_awg": "12",
+        "conductors_per_circuit": {
+          "phase": 1,
+          "neutral": 1,
+          "ground": 1
+        }
+      },
+      "accessories": [
+        {
+          "name": "Caja rectangular profunda 4x2\"",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        },
+        {
+          "name": "Tomacorriente grado hospitalario / naranja UPS",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        },
+        {
+          "name": "Placa identificadora naranja",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        }
+      ]
+    },
+    {
+      "id": "caja_piso",
+      "name": "Caja de Piso (Fuerza + Datos)",
+      "category": "Tomacorrientes",
+      "detection_rules": {
+        "block_names": [
+          "CAJA_PISO*",
+          "FLOOR_BOX*",
+          "CP_*"
+        ],
+        "layers": [
+          "E-CAJA-PISO*",
+          "E-PISO*"
+        ],
+        "text_patterns": [
+          "CP-*",
+          "CAJA PISO"
+        ],
+        "match_mode": "any"
+      },
+      "electrical": {
+        "power_value": 360.0,
+        "power_unit": "VA",
+        "power_factor": 0.9,
+        "voltage_v": 120.0,
+        "phases": 1,
+        "demand_factor": 0.75,
+        "continuous_load": false,
+        "vertical_drop_m": 0.4,
+        "circuit_group": "Cajas de Piso",
+        "wire_gauge_awg": "12",
+        "conductors_per_circuit": {
+          "phase": 1,
+          "neutral": 1,
+          "ground": 1
+        }
+      },
+      "accessories": [
+        {
+          "name": "Caja de piso metálica hermética 2 compartimentos",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        },
+        {
+          "name": "Toma doble dúplex para caja de piso",
+          "unit": "und",
+          "qty_per_outlet": 2.0
+        },
+        {
+          "name": "Conector líquido hermético 3/4\"",
+          "unit": "und",
+          "qty_per_outlet": 2.0
+        }
+      ]
+    },
+    {
+      "id": "aire_acondicionado",
+      "name": "Aire Acondicionado (Minisplit / Unidad)",
+      "category": "Climatización",
+      "detection_rules": {
+        "block_names": [
+          "AC_*",
+          "HVAC_*",
+          "AIRE_*",
+          "MINISPLIT*"
+        ],
+        "layers": [
+          "E-AC*",
+          "E-HVAC*",
+          "E-FUERZA-AC*"
+        ],
+        "text_patterns": [
+          "AC-*",
+          "A/C",
+          "AA-*"
+        ],
+        "match_mode": "any"
+      },
+      "electrical": {
+        "power_value": 2400.0,
+        "power_unit": "W",
+        "power_factor": 0.88,
+        "voltage_v": 208.0,
+        "phases": 2,
+        "demand_factor": 1.0,
+        "continuous_load": true,
+        "vertical_drop_m": 2.2,
+        "circuit_group": "Climatización",
+        "wire_gauge_awg": "10",
+        "conductors_per_circuit": {
+          "phase": 2,
+          "neutral": 0,
+          "ground": 1
+        }
+      },
+      "accessories": [
+        {
+          "name": "Caja de paso NEMA 3R 6x6\"",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        },
+        {
+          "name": "Desconectador / Breaker local 2x30A NEMA 3R",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        },
+        {
+          "name": "Coraza flexible liquid-tight 3/4\"",
+          "unit": "m",
+          "qty_per_outlet": 1.2
+        }
+      ]
+    },
+    {
+      "id": "tablero_distribucion",
+      "name": "Tablero Eléctrico de Distribución",
+      "category": "Tableros",
+      "detection_rules": {
+        "block_names": [
+          "TABLERO*",
+          "PANEL_*",
+          "TD_*",
+          "TDA*"
+        ],
+        "layers": [
+          "E-TABLERO*",
+          "E-PANEL*"
+        ],
+        "text_patterns": [
+          "TD-*",
+          "TABLERO",
+          "TDA"
+        ],
+        "match_mode": "any"
+      },
+      "electrical": {
+        "power_value": 0.0,
+        "power_unit": "VA",
+        "power_factor": 1.0,
+        "voltage_v": 208.0,
+        "phases": 3,
+        "demand_factor": 1.0,
+        "continuous_load": false,
+        "vertical_drop_m": 1.5,
+        "circuit_group": "Tableros",
+        "wire_gauge_awg": "4",
+        "conductors_per_circuit": {
+          "phase": 3,
+          "neutral": 1,
+          "ground": 1
+        }
+      },
+      "accessories": [
+        {
+          "name": "Barra de tierra aislada + bornes",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        },
+        {
+          "name": "Etiqueta acrílica de identificación y directorio",
+          "unit": "und",
+          "qty_per_outlet": 1.0
+        }
+      ]
+    }
+  ],
+  "conduit_types": [
+    {
+      "id": "pvc_3_4",
+      "name": "Tubería PVC Conduit 3/4\"",
+      "material": "PVC",
+      "diameter": "3/4\"",
+      "layer_patterns": [
+        "E-TUB-PVC*",
+        "*PVC*",
+        "E-CONDUIT-PVC*"
+      ],
+      "waste_pct": 10.0,
+      "default_circuit_type": "Tomacorrientes / General",
+      "conductors_bundle": {
+        "phase": 1,
+        "neutral": 1,
+        "ground": 1
+      },
+      "cost_per_m": 2.1
+    },
+    {
+      "id": "emt_3_4",
+      "name": "Tubería EMT Metálica 3/4\"",
+      "material": "EMT",
+      "diameter": "3/4\"",
+      "layer_patterns": [
+        "E-TUB-EMT*",
+        "*EMT*",
+        "E-CONDUIT-EMT*"
+      ],
+      "waste_pct": 10.0,
+      "default_circuit_type": "Iluminación / Cielorraso",
+      "conductors_bundle": {
+        "phase": 1,
+        "neutral": 1,
+        "ground": 1
+      },
+      "cost_per_m": 3.4
+    },
+    {
+      "id": "imc_1",
+      "name": "Tubería IMC Galvanizada 1\"",
+      "material": "IMC",
+      "diameter": "1\"",
+      "layer_patterns": [
+        "E-TUB-IMC*",
+        "*IMC*",
+        "E-ACOMETIDA*"
+      ],
+      "waste_pct": 8.0,
+      "default_circuit_type": "Fuerza / Acometida",
+      "conductors_bundle": {
+        "phase": 2,
+        "neutral": 1,
+        "ground": 1
+      },
+      "cost_per_m": 6.8
+    }
+  ]
+}
